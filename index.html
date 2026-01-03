@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Congelum — Official Offer</title>
+  <meta name="description" content="Check price and availability on the official website. Order with Cash on Delivery (COD) option." />
+
+  <style>
+    :root{
+      --bg0:#050814;
+      --bg1:#07102a;
+      --glass: rgba(255,255,255,.06);
+      --stroke: rgba(255,255,255,.10);
+      --text:#eaf0ff;
+      --muted:#b8c3e6;
+      --muted2:#95a6d6;
+      --red:#e11d2e;
+      --red2:#c51625;
+      --shadow: 0 22px 70px rgba(0,0,0,.55);
+      --r: 18px;
+      --r2: 14px;
+      --max: 1180px;
+      --focus: 0 0 0 3px rgba(225,29,46,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(900px 520px at 20% 40%, rgba(167, 56, 95, .28), transparent 60%),
+        radial-gradient(950px 560px at 75% 40%, rgba(29, 125, 255, .18), transparent 60%),
+        radial-gradient(900px 650px at 55% 85%, rgba(0, 255, 178, .10), transparent 70%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding: 18px}
+
+    /* Top bar */
+    .topbar{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(3,6,14,.78), rgba(3,6,14,.30));
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .topbar .wrap{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 14px 18px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800;
+      letter-spacing:-0.01em;
+    }
+    .logoDot{
+      width:22px; height:22px; border-radius:7px;
+      background: linear-gradient(135deg, #ffb703, #ef4444, #22c55e);
+      box-shadow: 0 0 0 3px rgba(255,255,255,.06);
+    }
+    .brand span{color:#ff6b6b}
+    .topChips{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12.5px;
+      white-space:nowrap;
+    }
+    .chip .dot{
+      width:9px; height:9px; border-radius:999px;
+      background: #fbbf24;
+      box-shadow: 0 0 0 3px rgba(251,191,36,.15);
+    }
+
+    /* Hero */
+    header.hero{padding: 34px 0 10px}
+    .heroTitle{
+      text-align:center;
+      margin: 0 auto 18px;
+      max-width: 980px;
+    }
+    .heroTitle h1{
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4.6vw, 52px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-weight: 900;
+      text-shadow: 0 10px 40px rgba(0,0,0,.35);
+    }
+    .heroTitle p{
+      margin:0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* Main layout */
+    .grid{
+      display:grid;
+      grid-template-columns: 360px 1fr 420px;
+      gap: 18px;
+      align-items:center;
+      margin-top: 20px;
+    }
+    @media (max-width: 1100px){
+      .grid{grid-template-columns: 1fr; align-items:stretch}
+    }
+
+    /* Left feature cards */
+    .stack{display:flex; flex-direction:column; gap: 14px}
+    .glassCard{
+      border-radius: var(--r);
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      box-shadow: 0 18px 55px rgba(0,0,0,.35);
+      padding: 16px 16px;
+      display:flex; gap:12px; align-items:flex-start;
+    }
+    .glassCard h3{
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      letter-spacing:-0.01em;
+    }
+    .glassCard p{
+      margin:0;
+      color: var(--muted);
+      font-size: 12.8px;
+      line-height:1.35;
+    }
+
+    /* Center product */
+    .center{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      min-height: 360px;
+    }
+    .productWrap{
+      position:relative;
+      width: 360px;
+      height: 360px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .productImg{
+      width: 260px;
+      max-width: 80%;
+      filter: drop-shadow(0 26px 35px rgba(0,0,0,.55));
+      border-radius: 18px;
+    }
+
+    /* badges */
+    .badgeDiscount{
+      position:absolute;
+      left: 12px;
+      top: 52px;
+      width: 78px;
+      height: 78px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #ffe08a, #f59e0b);
+      border: 3px solid rgba(255,255,255,.78);
+      box-shadow: 0 20px 45px rgba(0,0,0,.35);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:#1b1406;
+      font-weight: 900;
+      line-height:1.05;
+    }
+    .badgeDiscount small{display:block; font-weight:800; font-size: 12px}
+    .badgeDiscount span{display:block; font-size: 18px}
+
+    .stamp{
+      position:absolute;
+      right: 6px;
+      top: 64px;
+      width: 110px;
+      height: 110px;
+      transform: rotate(12deg);
+      filter: drop-shadow(0 16px 25px rgba(0,0,0,.35));
+    }
+
+    /* Right offer card */
+    .offerCard{
+      border-radius: 22px;
+      background: #ffffff;
+      color:#0b1220;
+      box-shadow: var(--shadow);
+      padding: 18px 18px 16px;
+      border: 1px solid rgba(255,255,255,.16);
+    }
+    .offerTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom: 12px;
+    }
+    .offerTop h2{
+      margin:0;
+      font-size: 14px;
+      color:#0b1220;
+      letter-spacing:-0.01em;
+      font-weight: 900;
+    }
+    .offerTop .lang{
+      font-size: 12px;
+      color:#64748b;
+      font-weight: 800;
+      border: 1px solid #e5e7eb;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+    .offerGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 16px;
+      margin-top: 6px;
+      align-items:end;
+    }
+    .label{
+      font-size: 12px;
+      color:#64748b;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .oldPrice{
+      font-size: 14px;
+      color:#94a3b8;
+      text-decoration: line-through;
+      font-weight: 800;
+    }
+    .newPrice{
+      font-size: 26px;
+      color: var(--red);
+      font-weight: 950;
+      letter-spacing: -0.02em;
+    }
+    .divider{
+      height: 1px;
+      background: #e5e7eb;
+      margin: 14px 0 12px;
+    }
+    .fieldLabel{
+      font-size: 12px;
+      color:#64748b;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+    select{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      background:#ffffff;
+      font-weight: 700;
+      outline:none;
+    }
+    select:focus-visible{box-shadow: var(--focus); border-color: rgba(225,29,46,.35)}
+    .cta{
+      margin-top: 12px;
+      width:100%;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: none;
+      cursor:pointer;
+      background: linear-gradient(180deg, var(--red), var(--red2));
+      color:#fff;
+      font-weight: 950;
+      letter-spacing: .02em;
+      box-shadow: 0 16px 30px rgba(225,29,46,.22);
+      text-decoration:none;
+      text-transform: uppercase;
+      font-size: 13.5px;
+      text-align:center;
+      flex-direction:column;
+    }
+    .cta:focus-visible{outline:none; box-shadow: var(--focus)}
+    .ctaSub{
+      margin-top: 6px;
+      font-size: 12px;
+      color:#fef2f2;
+      opacity:.95;
+      font-weight: 800;
+      text-transform:none;
+      letter-spacing: 0;
+    }
+    .miniNote{
+      margin-top: 12px;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      color:#64748b;
+      font-size: 12px;
+      line-height:1.35;
+    }
+    .miniNote .lock{
+      width: 18px; height:18px; flex:0 0 auto;
+      margin-top: 1px;
+    }
+
+    /* Footer spacing */
+    footer{padding: 28px 0 50px; color: rgba(255,255,255,.55); font-size: 12px}
+    footer .wrap{display:flex; justify-content:center}
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brand">
+        <div class="logoDot" aria-hidden="true"></div>
+        <div>Cong<span>elum</span></div>
+      </div>
+
+      <div class="topChips">
+        <div class="chip"><span class="dot" aria-hidden="true"></span> Today’s offer</div>
+        <div class="chip"><span class="dot" aria-hidden="true"></span> Cash on Delivery</div>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="heroTitle">
+        <h1>Congelum — Official Offer </h1>
+        <p>Check price and availability on the official website. Order with Cash on Delivery (COD).</p>
+      </div>
+
+      <div class="grid">
+        <!-- LEFT -->
+        <div class="stack">
+          <div class="glassCard">
+            <div>
+              <h3>⚡ Fast Order</h3>
+              <p>Short form on the official website — no unnecessary steps.</p>
+            </div>
+          </div>
+
+          <div class="glassCard">
+            <div>
+              <h3>💰 COD Option</h3>
+              <p>Pay only when you receive the package (if available in your region).</p>
+            </div>
+          </div>
+
+          <div class="glassCard">
+            <div>
+              <h3>🔒 Secure Redirect</h3>
+              <p>You will be redirected to the official website to complete your order.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENTER -->
+        <div class="center">
+          <div class="productWrap" aria-label="Product">
+            <div class="badgeDiscount" aria-label="Discount">
+              <div>
+                <small>Discount</small>
+                <span>-50%</span>
+              </div>
+            </div>
+
+            <!-- Put your product image at: assets/product.png -->
+            <img class="productImg" src="produto.png" alt="Congelum product"
+                 onerror="this.style.display='none'; document.getElementById('fallbackBox').style.display='flex';">
+
+            <!-- fallback if image missing -->
+            <div id="fallbackBox" style="display:none; width:260px; height:300px; border-radius:18px; border:1px dashed rgba(255,255,255,.18); background:rgba(255,255,255,.04); align-items:center; justify-content:center; text-align:center; color:rgba(255,255,255,.65); padding:12px;">
+              <div><b>Add the image</b><br>assets/product.png</div>
+            </div>
+
+            <!-- Approved stamp -->
+            <svg class="stamp" viewBox="0 0 200 200" aria-label="Approved">
+              <defs>
+                <linearGradient id="g" x1="0" x2="1">
+                  <stop offset="0" stop-color="#16a34a"/>
+                  <stop offset="1" stop-color="#22c55e"/>
+                </linearGradient>
+              </defs>
+              <circle cx="100" cy="100" r="82" fill="rgba(255,255,255,.92)" />
+              <circle cx="100" cy="100" r="78" fill="none" stroke="url(#g)" stroke-width="10"/>
+              <circle cx="100" cy="100" r="62" fill="none" stroke="url(#g)" stroke-width="4" stroke-dasharray="6 10" opacity=".8"/>
+              <g transform="translate(0,2)">
+                <text x="100" y="110" text-anchor="middle" font-size="34" font-weight="900" fill="#16a34a" font-family="ui-sans-serif,system-ui">APPROVED</text>
+                <g fill="#16a34a" opacity=".95">
+                  <polygon points="100,44 105,56 118,57 108,66 111,79 100,72 89,79 92,66 82,57 95,56"/>
+                  <polygon points="58,86 62,94 71,95 64,101 66,110 58,106 50,110 52,101 45,95 54,94"/>
+                  <polygon points="142,86 146,94 155,95 148,101 150,110 142,106 134,110 136,101 129,95 138,94"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <aside class="offerCard" aria-label="Official offer">
+          <div class="offerTop">
+            <h2>Official Offer</h2>
+            <div class="lang">EN</div>
+          </div>
+
+          <div class="offerGrid" aria-label="Prices">
+            <div>
+              <div class="label">Standard price</div>
+              <div class="oldPrice" id="oldPrice">98 USD</div>
+            </div>
+            <div>
+              <div class="label">Discount price</div>
+              <div class="newPrice" id="newPrice">49 USD</div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="fieldLabel">Country</div>
+          <select id="country">
+            <option value="US" selected>United States</option>
+            <option value="PR">Puerto Rico</option>
+          </select>
+
+          <!-- Replace the link here -->
+          <a class="cta" id="cta" href="https://uh8f8d208auh.uewhbgfvds.cc/?rid=-7EBNQCgQAAHAeXQYABgEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx" target="_blank" rel="noopener nofollow">
+            GO TO OFFICIAL WEBSITE
+            <div class="ctaSub">Cash on Delivery (COD)</div>
+          </a>
+
+          <div class="miniNote">
+            <svg class="lock" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 11V8a5 5 0 0 1 10 0v3" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+              <path d="M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Z" stroke="#94a3b8" stroke-width="2" />
+            </svg>
+            <div>
+              On the official website you will confirm availability, delivery terms and finalize your order.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <footer>
+    <div class="wrap">© <span id="y"></span> — All rights reserved.</div>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+
+    // Optional: price per country (visual only)
+    const prices = {
+      US: { old: "98 USD",   now: "49 USD" },
+      PR: { old: "98 USD",  now: "49 USD" },
+    };
+
+    const country = document.getElementById("country");
+    const oldPrice = document.getElementById("oldPrice");
+    const newPrice = document.getElementById("newPrice");
+
+    function update(){
+      const p = prices[country.value] || prices.PL;
+      oldPrice.textContent = p.old;
+      newPrice.textContent = p.now;
+    }
+    country.addEventListener("change", update);
+    update();
+  </script>
+</body>
+</html>
